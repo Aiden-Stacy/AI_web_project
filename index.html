@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Document Storage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Code Document Storage</h1>
+        <p>Đây là dự án web dùng để lưu trữ tài liệu, đặc biệt là tài liệu code.</p>
+        
+        <div id="documents">
+            <!-- Danh sách tài liệu sẽ được hiển thị ở đây -->
+        </div>
+        
+        <form id="uploadForm">
+            <label for="fileInput">Chọn file code để upload:</label>
+            <input type="file" id="fileInput" multiple accept=".js,.py,.html,.css,.cpp,.java,.txt">
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const files = document.getElementById('fileInput').files;
+            const documentsDiv = document.getElementById('documents');
+            
+            for (let file of files) {
+                const div = document.createElement('div');
+                div.className = 'document';
+                div.innerHTML = `<strong>${file.name}</strong> (${file.size} bytes)`;
+                documentsDiv.appendChild(div);
+            }
+            
+            // Reset form
+            document.getElementById('fileInput').value = '';
+        });
+    </script>
+</body>
+</html>
